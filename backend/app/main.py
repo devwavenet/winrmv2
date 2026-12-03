@@ -11,7 +11,7 @@ from datetime import datetime, timedelta, timezone
 
 app = FastAPI(title="WinRM Admin API", version="0.1.0")
 
-# Allow browser access (frontend runs on 5173)
+# Allow browser access (frontend runs on 5174)
 app.add_middleware(
     CORSMiddleware,
     allow_origins=["*"],

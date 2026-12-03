@@ -5,7 +5,7 @@ Este proyecto provee una interfaz moderna (React + Tailwind) y una API (FastAPI 
 ## Arquitectura
 - Backend: FastAPI + pywinrm (Python) — expone endpoints para probar conexión, cambiar contraseñas y renombrar usuarios locales.
 - Frontend: React + Vite + Tailwind — UI limpia, moderna, responsiva.
-- Orquestación: Docker Compose — `frontend` (puerto 5173) y `backend` (puerto 8000).
+- Orquestación: Docker Compose — `frontend` (puerto 5174) y `backend` (puerto 8000).
 
 ## Requisitos previos en el servidor Windows
 Debe estar configurado WinRM sobre HTTPS (5986) y el usuario utilizado debe tener privilegios administrativos locales.
@@ -36,7 +36,7 @@ docker compose up --build
 
 2. Abrir el frontend:
 
-- Navegue a `http://localhost:5173`
+- Navegue a `http://localhost:5174`
 
 3. Conectar a un servidor:
 

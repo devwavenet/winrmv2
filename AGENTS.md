@@ -6,7 +6,7 @@ Sistema Dockerizado para administración de usuarios Windows vía WinRM (puerto 
 
 - **Backend**: Python 3.11 + FastAPI + pywinrm — `backend/app/main.py` (archivo único).
 - **Frontend**: React 18 + TypeScript + Vite + Tailwind CSS — `frontend/src/`.
-- **Orquestación**: Docker Compose — servicios `backend` (puerto 8000 interno) y `frontend` (puerto 5173→80).
+- **Orquestación**: Docker Compose — servicios `backend` (puerto 8000 interno) y `frontend` (puerto 5174→80).
 - **Proxy**: Nginx (`frontend/nginx.conf`) reenvía `/api/` al backend.
 
 ## Build / Run
