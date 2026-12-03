@@ -1,7 +1,7 @@
 services:
   backend:
     build: ./backend
-    container_name: winrm-backend
+    container_name: winrm-backend-v2
     # No host port exposure; reachable only inside the network
     environment:
       - PYTHONUNBUFFERED=1
@@ -10,7 +10,7 @@ services:
   frontend:
     build:
       context: ./frontend
-    container_name: winrm-frontend
+    container_name: winrm-frontend-v2
     ports:
       - "5174:80"
     depends_on:
