@@ -741,44 +741,26 @@ const App = () => {
           </main>
         </div>
       ) : (
-        <>
-          <header className="sticky top-0 z-30 border-b border-line bg-panel/90 backdrop-blur">
-            <div className="mx-auto flex h-14 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6">
-              <div className="flex min-w-0 items-center gap-4">
-                <BrandMark />
-                <span className="hidden text-sm font-medium text-ink sm:inline">Consola WinRM</span>
-                <span className="hidden h-5 w-px bg-[color:var(--line-strong)] sm:block" aria-hidden="true" />
-                <div className="flex min-w-0 items-center gap-2">
-                  <span className="dot dot-ok" aria-hidden="true" />
-                  <span className="truncate text-sm font-medium text-ink">{hostname || connectedHost}</span>
-                  <span className="hidden truncate font-mono text-xs text-ink-3 md:inline">
-                    {connectedHost}:{connectForm.port ?? 5986} · {connectForm.use_https ? 'HTTPS' : 'HTTP'}
-                  </span>
-                </div>
-              </div>
-
-              <div className="flex items-center gap-2">
-                <button type="button" className="action-secondary" onClick={handleConnect} disabled={isConnecting}>
-                  {isConnecting && <SpinnerIcon />}
-                  Reconectar
-                </button>
-                <button type="button" className="action-secondary" onClick={handleNewConnection} disabled={isConnecting}>
-                  Cambiar servidor
-                </button>
-                <button
-                  type="button"
-                  onClick={toggleTheme}
-                  className="action-secondary w-8 shrink-0 p-0"
-                  aria-label={theme === 'light' ? 'Activar modo oscuro' : 'Activar modo claro'}
-                  title={theme === 'light' ? 'Activar modo oscuro' : 'Activar modo claro'}
-                >
-                  {theme === 'light' ? <MoonIcon /> : <SunIcon />}
-                </button>
-              </div>
+        <div className="flex min-h-screen flex-col lg:flex-row">
+          <aside className="flex shrink-0 flex-col border-b border-line bg-panel lg:sticky lg:top-0 lg:h-screen lg:w-64 lg:border-b-0 lg:border-r">
+            <div className="flex h-14 items-center gap-3 px-5">
+              <BrandMark />
+              <span className="text-sm font-medium text-ink">Consola WinRM</span>
             </div>
 
-            <nav className="mx-auto max-w-6xl overflow-x-auto px-4 sm:px-6" aria-label="Operaciones disponibles">
-              <ul className="flex gap-6">
+            <div className="mx-3 rounded-lg border border-line bg-inset px-3 py-3">
+              <div className="flex items-center gap-2">
+                <span className="dot dot-ok" aria-hidden="true" />
+                <span className="truncate text-sm font-medium text-ink">{hostname || connectedHost}</span>
+              </div>
+              <p className="mt-1 truncate font-mono text-[11px] text-ink-3">
+                {connectedHost}:{connectForm.port ?? 5986} · {connectForm.use_https ? 'HTTPS' : 'HTTP'}
+              </p>
+            </div>
+
+            <nav className="mt-6 flex-1 overflow-y-auto px-3" aria-label="Operaciones disponibles">
+              <p className="px-3 pb-2 text-xs font-medium text-ink-3">Operaciones</p>
+              <ul className="flex flex-col gap-0.5">
                 {NAV_ITEMS.map(({ key, label, summary, Icon }) => {
                   const isActive = activePanel === key
                   return (
@@ -788,26 +770,59 @@ const App = () => {
                         onClick={() => setActivePanel(key)}
                         aria-current={isActive ? 'page' : undefined}
                         title={summary}
-                        className={`-mb-px flex h-11 items-center gap-2 whitespace-nowrap border-b-2 text-[13px] transition-colors focus-visible:outline-none focus-visible:text-ink ${
+                        className={`relative flex h-9 w-full items-center gap-3 rounded-lg px-3 text-left text-[13px] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--ring)] ${
                           isActive
-                            ? 'border-accent font-medium text-ink'
-                            : 'border-transparent text-ink-2 hover:text-ink'
+                            ? 'bg-subtle font-medium text-ink'
+                            : 'text-ink-2 hover:bg-subtle hover:text-ink'
                         }`}
                       >
+                        {isActive && (
+                          <span className="absolute left-0 top-2 bottom-2 w-0.5 rounded-full bg-accent" aria-hidden="true" />
+                        )}
                         <span className={isActive ? 'text-accent-text' : 'text-ink-3'}>
                           <Icon />
                         </span>
-                        {label}
+                        <span className="min-w-0 flex-1 truncate">{label}</span>
                       </button>
                     </li>
                   )
                 })}
               </ul>
             </nav>
-          </header>
 
-          <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-8 sm:px-6">
-            <div className="panel max-w-4xl p-6 sm:p-8">
+            <div className="flex items-center gap-2 border-t border-line p-3">
+              <button
+                type="button"
+                className="action-secondary flex-1"
+                onClick={handleConnect}
+                disabled={isConnecting}
+              >
+                {isConnecting && <SpinnerIcon />}
+                Reconectar
+              </button>
+              <button
+                type="button"
+                className="action-secondary flex-1"
+                onClick={handleNewConnection}
+                disabled={isConnecting}
+                title="Cambiar servidor"
+              >
+                Cambiar
+              </button>
+              <button
+                type="button"
+                onClick={toggleTheme}
+                className="action-secondary w-8 shrink-0 p-0"
+                aria-label={theme === 'light' ? 'Activar modo oscuro' : 'Activar modo claro'}
+                title={theme === 'light' ? 'Activar modo oscuro' : 'Activar modo claro'}
+              >
+                {theme === 'light' ? <MoonIcon /> : <SunIcon />}
+              </button>
+            </div>
+          </aside>
+
+          <main className="min-w-0 flex-1 px-4 py-8 sm:px-8 lg:px-12 lg:py-12">
+            <div className="panel mx-auto max-w-4xl p-6 sm:p-8">
         {activePanel === 'passwords' && (
           <div className="flex flex-col gap-6">
             <div className="border-b border-line pb-4">
@@ -1523,7 +1538,7 @@ const App = () => {
 
             </div>
           </main>
-        </>
+        </div>
       )}
     </div>
   )
