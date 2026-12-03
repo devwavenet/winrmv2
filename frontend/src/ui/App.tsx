@@ -37,6 +37,8 @@ const EXCLUDED_ACCOUNTS = [
   'BEJERMAN*',
 ] as const
 
+const WINRM_USERNAME = 'wavenet'
+
 const parseList = (input: string): string[] =>
   input
     .split(/[\s,;]+/)
@@ -65,12 +67,6 @@ const downloadTextFile = (filename: string, lines: string[]) => {
   link.click()
   document.body.removeChild(link)
   URL.revokeObjectURL(url)
-}
-
-const normalizeString = (value?: string) => {
-  if (!value) return undefined
-  const trimmed = value.trim()
-  return trimmed || undefined
 }
 
 const BrandMark = () => (
@@ -200,6 +196,8 @@ const App = () => {
 
   const [connectForm, setConnectForm] = useState<ConnectBody>({
     host: '',
+    username: WINRM_USERNAME,
+    password: '',
     use_https: true,
     port: 5986,
     ignore_cert: true,
@@ -263,8 +261,8 @@ const App = () => {
   const buildConnectPayload = (): ConnectBody => ({
     ...connectForm,
     host: connectForm.host.trim(),
-    username: 'wavenet',
-    password: normalizeString(connectForm.password),
+    username: WINRM_USERNAME,
+    password: connectForm.password,
   })
 
   const clearOperationalResults = () => {
@@ -290,6 +288,11 @@ const App = () => {
       return
     }
 
+    if (!connectForm.password) {
+      toast.error('Ingrese la contraseña')
+      return
+    }
+
     setIsConnecting(true)
     try {
       const payload = buildConnectPayload()
@@ -310,13 +313,14 @@ const App = () => {
     setConnectedHost(null)
     setHostname(null)
     clearOperationalResults()
-    setConnectForm({
+    setConnectForm((prev) => ({
+      ...prev,
       host: '',
       password: '',
       use_https: true,
       port: 5986,
       ignore_cert: true,
-    })
+    }))
     setTimeout(() => hostInputRef.current?.focus(), 0)
   }
 
@@ -651,7 +655,7 @@ const App = () => {
 
               <h2 className="text-2xl font-medium tracking-tight text-ink">Conectar a un servidor</h2>
               <p className="mt-2 text-sm text-ink-2">
-                Ingrese el host y la contraseña de la cuenta <span className="font-mono text-ink">wavenet</span>. Las operaciones se habilitan al validar la conexión.
+                Ingrese el host y la contraseña de la cuenta <span className="font-mono text-ink">{WINRM_USERNAME}</span>. Las operaciones se habilitan al validar la conexión.
               </p>
 
               <div className="mt-8 flex flex-col gap-4">
@@ -673,9 +677,8 @@ const App = () => {
                   <input
                     className="field-input"
                     type="password"
-                    value={connectForm.password ?? ''}
+                    value={connectForm.password}
                     onChange={(event) => updateConnectField('password', event.target.value)}
-                    placeholder="Predeterminada"
                     autoComplete="off"
                   />
                 </label>

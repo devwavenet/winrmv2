@@ -94,7 +94,7 @@ El backend no tiene tests ni pytest configurado. Los endpoints se prueban manual
 
 - Backend: `python:3.11-slim`, uvicorn como servidor.
 - Frontend: Build multi-stage con `node:20-alpine` + `nginx:1.27-alpine`.
-- Variables de entorno: `WINRM_USERNAME`, `WINRM_PASSWORD` definidas en `docker-compose.yml`.
+- Sin credenciales en el repositorio ni en variables de entorno: el usuario es fijo (`wavenet`) en el frontend y la contraseña se ingresa en la pantalla de conexión.
 
 ## Convenciones importantes
 

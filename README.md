@@ -40,7 +40,7 @@ docker compose up --build
 
 3. Conectar a un servidor:
 
-- Ingrese solo la IP/host. Las credenciales están fijas por defecto (`WINRM_USERNAME` y `WINRM_PASSWORD`).
+- Ingrese host/IP y la contraseña de la cuenta `wavenet` (el usuario es fijo).
 - Deje activado “HTTPS” y puerto `5986`.
 - Si usa certificado autofirmado, marque “Ignorar certificado”.
 - Al conectar, se muestra el nombre del host y el menú principal.
@@ -61,8 +61,8 @@ Todos requieren en el cuerpo: `host`, `username`, `password`, y opcionalmente `u
 - Las credenciales se envían al backend vía HTTP (en localhost por defecto). Para producción, coloque un proxy HTTPS delante del backend.
 - Evite marcar “Ignorar certificado” en ambientes productivos: use certificados válidos.
 
-### Credenciales fijas
-Por defecto, el backend toma credenciales desde variables de entorno. El `docker-compose.yml` define `WINRM_USERNAME=wavenet`; la contraseña (`WINRM_PASSWORD`) no se versiona y debe agregarse al servicio `backend` o exportarse antes de levantar los servicios.
+### Credenciales
+El backend no guarda ni define credenciales: cada operación usa la contraseña ingresada en la pantalla de conexión (el usuario es siempre `wavenet`), que se envía en el cuerpo de cada solicitud.
 
 ## Estructura
 - `backend/` — API FastAPI (pywinrm).

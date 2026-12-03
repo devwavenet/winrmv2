@@ -10,9 +10,8 @@ export const http = axios.create({
 
 export type ConnectBody = {
   host: string
-  // username/password omitted since backend uses fixed env creds
-  username?: string
-  password?: string
+  username: string
+  password: string
   use_https?: boolean
   port?: number
   ignore_cert?: boolean

@@ -6,7 +6,6 @@ services:
     environment:
       - PYTHONUNBUFFERED=1
       - LOG_LEVEL=info
-      - WINRM_USERNAME=wavenet
     restart: unless-stopped
   frontend:
     build:

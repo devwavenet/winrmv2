@@ -5,7 +5,6 @@ from pydantic import BaseModel, Field
 import random
 import string
 import winrm
-import os
 import json
 from datetime import datetime, timedelta, timezone
 
@@ -24,7 +23,6 @@ app.add_middleware(
 
 class ConnectBody(BaseModel):
     host: str = Field(..., description="Windows host/IP")
-    # Username/password are optional; default to env (fixed credentials)
     username: Optional[str] = Field(default=None, description="Username with admin privileges")
     password: Optional[str] = Field(default=None, description="Password")
     use_https: bool = True
@@ -81,12 +79,11 @@ def generate_password() -> str:
             return pwd
 
 
-def _get_creds(fallback_user: Optional[str], fallback_pass: Optional[str]):
-    user = fallback_user or os.getenv("WINRM_USERNAME")
-    pwd = fallback_pass or os.getenv("WINRM_PASSWORD")
-    if not user or not pwd:
-        raise HTTPException(status_code=400, detail="Credenciales no configuradas. Defina WINRM_USERNAME y WINRM_PASSWORD.")
-    return user, pwd
+def _get_creds(username: Optional[str], password: Optional[str]):
+    user = (username or "").strip()
+    if not user or not password:
+        raise HTTPException(status_code=400, detail="Ingrese usuario y contraseña para conectarse al servidor.")
+    return user, password
 
 
 def run_ps(host: str, username: Optional[str], password: Optional[str], script: str, *, use_https=True, port=5986, ignore_cert=True):
